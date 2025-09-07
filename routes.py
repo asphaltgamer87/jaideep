@@ -126,7 +126,16 @@ def logout():
 
 @app.route('/chat')
 def chat():
-    """Main chat interface"""
+    """Redirect to AI selection page"""
+    if 'user_id' not in session:
+        flash('Please login to access the chat.', 'error')
+        return redirect(url_for('login'))
+    
+    return redirect(url_for('ai_selection'))
+
+@app.route('/ai-selection')
+def ai_selection():
+    """AI selection page"""
     if 'user_id' not in session:
         flash('Please login to access the chat.', 'error')
         return redirect(url_for('login'))
@@ -137,14 +146,65 @@ def chat():
         flash('User not found. Please login again.', 'error')
         return redirect(url_for('login'))
     
-    # Get chat history
-    chat_history = ChatMessage.query.filter_by(user_id=user.id).order_by(ChatMessage.timestamp.desc()).limit(50).all()
+    # Get usage info
+    remaining_requests = user.get_remaining_requests()
+    
+    return render_template('ai_selection.html', 
+                         user=user, 
+                         remaining_requests=remaining_requests)
+
+@app.route('/chatgpt')
+def chatgpt_chat():
+    """ChatGPT themed chat interface"""
+    if 'user_id' not in session:
+        flash('Please login to access the chat.', 'error')
+        return redirect(url_for('login'))
+    
+    user = User.query.get(session['user_id'])
+    if not user:
+        session.clear()
+        flash('User not found. Please login again.', 'error')
+        return redirect(url_for('login'))
+    
+    # Get ChatGPT chat history
+    chat_history = ChatMessage.query.filter_by(
+        user_id=user.id, 
+        ai_engine='chatgpt'
+    ).order_by(ChatMessage.timestamp.desc()).limit(50).all()
     chat_history.reverse()  # Show oldest first
     
     # Get usage info
     remaining_requests = user.get_remaining_requests()
     
-    return render_template('chat.html', 
+    return render_template('chatgpt_chat.html', 
+                         user=user, 
+                         chat_history=chat_history, 
+                         remaining_requests=remaining_requests)
+
+@app.route('/openrouter')
+def openrouter_chat():
+    """OpenRouter themed chat interface"""
+    if 'user_id' not in session:
+        flash('Please login to access the chat.', 'error')
+        return redirect(url_for('login'))
+    
+    user = User.query.get(session['user_id'])
+    if not user:
+        session.clear()
+        flash('User not found. Please login again.', 'error')
+        return redirect(url_for('login'))
+    
+    # Get OpenRouter chat history
+    chat_history = ChatMessage.query.filter_by(
+        user_id=user.id, 
+        ai_engine='openrouter'
+    ).order_by(ChatMessage.timestamp.desc()).limit(50).all()
+    chat_history.reverse()  # Show oldest first
+    
+    # Get usage info
+    remaining_requests = user.get_remaining_requests()
+    
+    return render_template('openrouter_chat.html', 
                          user=user, 
                          chat_history=chat_history, 
                          remaining_requests=remaining_requests)
