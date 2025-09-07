@@ -26,6 +26,17 @@
                 <input type="password" class="form-control" id="password" name="password" required>
             </div>
 
+            <div class="mb-3">
+                <label for="captcha" class="form-label">
+                    <i class="fas fa-shield-alt me-2"></i>Security Check
+                </label>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="captcha-question bg-dark text-light px-3 py-2 rounded">{{ captcha_question }}</span>
+                    <input type="number" class="form-control" id="captcha" name="captcha" style="max-width: 100px;" required>
+                </div>
+                <input type="hidden" name="captcha_answer" value="{{ captcha_answer }}">
+            </div>
+
             <button type="submit" class="btn btn-primary w-100 mb-3">
                 <i class="fas fa-sign-in-alt me-2"></i>Sign In
             </button>

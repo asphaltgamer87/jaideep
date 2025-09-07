@@ -3,6 +3,7 @@ from app import app, db
 from models import User, ChatMessage
 from ai_services import AIService
 import logging
+import random
 
 @app.route('/')
 def index():
@@ -61,16 +62,43 @@ def register():
     
     return render_template('register.html')
 
+def generate_captcha():
+    """Generate a simple math captcha"""
+    num1 = random.randint(1, 10)
+    num2 = random.randint(1, 10)
+    operation = random.choice(['+', '-'])
+    
+    if operation == '+':
+        answer = num1 + num2
+        question = f"{num1} + {num2} = ?"
+    else:
+        # Ensure positive result for subtraction
+        if num1 < num2:
+            num1, num2 = num2, num1
+        answer = num1 - num2
+        question = f"{num1} - {num2} = ?"
+    
+    return question, answer
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     """User login"""
     if request.method == 'POST':
         email = request.form.get('email', '').strip()
         password = request.form.get('password', '')
+        captcha_input = request.form.get('captcha', '')
+        captcha_answer = request.form.get('captcha_answer', '')
         
         if not email or not password:
             flash('Email and password are required.', 'error')
-            return render_template('login.html')
+            captcha_question, captcha_answer = generate_captcha()
+            return render_template('login.html', captcha_question=captcha_question, captcha_answer=captcha_answer)
+        
+        # Verify captcha
+        if not captcha_input or str(captcha_input) != str(captcha_answer):
+            flash('Security check failed. Please solve the math problem correctly.', 'error')
+            captcha_question, captcha_answer = generate_captcha()
+            return render_template('login.html', captcha_question=captcha_question, captcha_answer=captcha_answer)
         
         # Find user and verify password
         user = User.query.filter_by(email=email).first()
@@ -82,9 +110,12 @@ def login():
             return redirect(url_for('chat'))
         else:
             flash('Invalid email or password.', 'error')
-            return render_template('login.html')
+            captcha_question, captcha_answer = generate_captcha()
+            return render_template('login.html', captcha_question=captcha_question, captcha_answer=captcha_answer)
     
-    return render_template('login.html')
+    # Generate captcha for GET request
+    captcha_question, captcha_answer = generate_captcha()
+    return render_template('login.html', captcha_question=captcha_question, captcha_answer=captcha_answer)
 
 @app.route('/logout')
 def logout():

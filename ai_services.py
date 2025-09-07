@@ -50,23 +50,25 @@ class AIService:
     
     @staticmethod
     def get_deepseek_response(message):
-        """Get response from DeepSeek (for image/video generation)"""
+        """Get response from DeepSeek (text-based since they don't have direct image generation API)"""
         try:
-            # DeepSeek API for image/video generation
             headers = {
                 "Authorization": f"Bearer {DEEPSEEK_API_KEY}",
                 "Content-Type": "application/json"
             }
             
             data = {
-                "prompt": message,
-                "type": "image",  # or "video" based on request
-                "size": "1024x1024"
+                "model": "deepseek-chat",
+                "messages": [
+                    {"role": "system", "content": "You are a helpful AI assistant specialized in creative and visual descriptions. When users ask for image generation, provide detailed descriptions of what the image would look like."},
+                    {"role": "user", "content": message}
+                ],
+                "max_tokens": 1000,
+                "temperature": 0.7
             }
             
-            # Note: This is a placeholder URL - replace with actual DeepSeek API endpoint
             response = requests.post(
-                "https://api.deepseek.com/v1/generate",
+                "https://api.deepseek.com/chat/completions",
                 headers=headers,
                 json=data,
                 timeout=30
@@ -74,8 +76,10 @@ class AIService:
             
             if response.status_code == 200:
                 result = response.json()
-                image_url = result.get("url", "")
-                return f"Here's your generated image: {image_url}"
+                content = result["choices"][0]["message"]["content"]
+                if "image" in message.lower() or "picture" in message.lower() or "draw" in message.lower():
+                    return f"🎨 **Creative Description**: {content}\n\n*Note: This is a text description since DeepSeek specializes in text generation. For actual image generation, try the OpenRouter option which has access to image generation models.*"
+                return content
             else:
                 return f"Sorry, DeepSeek API returned an error: {response.status_code}"
                 
