@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Choose Your AI - Multi AI Assistant{% endblock %}
+
+{% block content %}
+<div class="ai-selection-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Header -->
+                <div class="selection-header text-center mb-5">
+                    <h1 class="selection-title">
+                        <span class="gradient-text">Choose Your AI Assistant</span>
+                    </h1>
+                    <p class="selection-subtitle">
+                        Select the AI engine that best fits your needs and get started with intelligent conversations.
+                    </p>
+                </div>
+
+                <!-- AI Options -->
+                <div class="row g-4">
+                    <!-- ChatGPT Option -->
+                    <div class="col-md-6">
+                        <a href="{{ url_for('chatgpt_chat') }}" class="ai-option-card chatgpt-card">
+                            <div class="ai-card-inner">
+                                <div class="ai-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h3 class="ai-title">ChatGPT</h3>
+                                <p class="ai-description">
+                                    Powered by GPT-4o via OpenRouter. Perfect for intelligent conversations, 
+                                    coding assistance, problem-solving, and creative writing.
+                                </p>
+                                <div class="ai-features">
+                                    <div class="feature-item">
+                                        <i class="fas fa-check"></i>
+                                        Advanced reasoning
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check"></i>
+                                        Code generation
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check"></i>
+                                        Creative writing
+                                    </div>
+                                </div>
+                                <div class="ai-button">
+                                    <span>Start ChatGPT Session</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- OpenRouter Option -->
+                    <div class="col-md-6">
+                        <a href="{{ url_for('openrouter_chat') }}" class="ai-option-card openrouter-card">
+                            <div class="ai-card-inner">
+                                <div class="ai-icon">
+                                    <i class="fas fa-route"></i>
+                                </div>
+                                <h3 class="ai-title">OpenRouter</h3>
+                                <p class="ai-description">
+                                    Access to multiple AI models through OpenRouter. Get diverse perspectives 
+                                    and specialized capabilities for various tasks.
+                                </p>
+                                <div class="ai-features">
+                                    <div class="feature-item">
+                                        <i class="fas fa-check"></i>
+                                        Multiple AI models
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check"></i>
+                                        Diverse responses
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="fas fa-check"></i>
+                                        Specialized tasks
+                                    </div>
+                                </div>
+                                <div class="ai-button">
+                                    <span>Start OpenRouter Session</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Usage Info -->
+                <div class="usage-info-card mt-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h4 class="usage-title">Your Current Plan</h4>
+                            {% if user.is_premium %}
+                                <p class="usage-text">
+                                    <i class="fas fa-crown text-warning me-2"></i>
+                                    <strong>Premium Account</strong> - Unlimited requests across all AI engines
+                                </p>
+                            {% else %}
+                                <p class="usage-text">
+                                    <i class="fas fa-bolt text-info me-2"></i>
+                                    <strong>Free Account</strong> - {{ remaining_requests }} requests remaining today
+                                </p>
+                            {% endif %}
+                        </div>
+                        {% if not user.is_premium %}
+                        <div class="col-md-4 text-end">
+                            <button class="btn btn-warning" id="upgrade-btn">
+                                <i class="fas fa-crown me-2"></i>
+                                Upgrade to Premium
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add hover effects to AI cards
+    const aiCards = document.querySelectorAll('.ai-option-card');
+    aiCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+    
+    // Upgrade button functionality
+    const upgradeBtn = document.getElementById('upgrade-btn');
+    if (upgradeBtn) {
+        upgradeBtn.addEventListener('click', handleUpgrade);
+    }
+});
+</script>
+{% endblock %}

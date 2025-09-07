@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}OpenRouter Chat - Multi AI Assistant{% endblock %}
+
+{% block content %}
+<div class="chat-container openrouter-theme">
+    <!-- Chat Header -->
+    <div class="chat-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="chat-title">
+                <a href="{{ url_for('ai_selection') }}" class="back-btn me-3">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <h4 class="mb-0">
+                    <i class="fas fa-route me-2"></i>
+                    OpenRouter Assistant
+                </h4>
+            </div>
+            <div class="usage-info">
+                {% if not user.is_premium %}
+                    <span class="badge bg-info" id="usage-counter">
+                        <i class="fas fa-bolt me-1"></i>
+                        <span id="remaining-count">{{ remaining_requests }}</span> free requests left
+                    </span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">
+                        <i class="fas fa-crown me-1"></i>
+                        Premium - Unlimited
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="chat-messages" id="chat-messages">
+        {% if chat_history %}
+            {% for msg in chat_history %}
+                {% if msg.ai_engine == 'openrouter' %}
+                <div class="message-group">
+                    <!-- User Message -->
+                    <div class="message user-message">
+                        <div class="message-content">
+                            <div class="message-header">
+                                <i class="fas fa-user"></i>
+                                <span class="message-sender">You</span>
+                                <span class="message-time">{{ msg.timestamp.strftime('%H:%M') }}</span>
+                            </div>
+                            <div class="message-text">{{ msg.message }}</div>
+                        </div>
+                    </div>
+
+                    <!-- AI Response -->
+                    <div class="message ai-message">
+                        <div class="message-content">
+                            <div class="message-header">
+                                <i class="fas fa-route"></i>
+                                <span class="message-sender">OpenRouter</span>
+                                <span class="message-time">{{ msg.timestamp.strftime('%H:%M') }}</span>
+                            </div>
+                            <div class="message-text">{{ msg.response }}</div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            <div class="empty-chat">
+                <i class="fas fa-route empty-icon"></i>
+                <h5>Start an OpenRouter conversation</h5>
+                <p>Connect with multiple AI models for diverse perspectives and specialized capabilities.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chat-input">
+        <form id="chat-form" class="d-flex flex-column">
+            <input type="hidden" name="ai_engine" value="openrouter">
+            
+            <!-- Message Input -->
+            <div class="input-group">
+                <textarea 
+                    class="form-control" 
+                    id="message-input" 
+                    placeholder="Connect with OpenRouter AI models..." 
+                    rows="2"
+                    required></textarea>
+                <button type="submit" class="btn btn-primary" id="send-button">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </form>
+
+        <!-- Upgrade Notice for Free Users -->
+        {% if not user.is_premium and remaining_requests <= 1 %}
+            <div class="upgrade-notice mt-3">
+                <div class="alert alert-warning d-flex justify-content-between align-items-center">
+                    <span>
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Running low on free requests! 
+                    </span>
+                    <button class="btn btn-warning btn-sm" id="upgrade-btn">
+                        <i class="fas fa-crown me-1"></i>
+                        Upgrade to Premium ₹10
+                    </button>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>OpenRouter is processing...</h5>
+                <p class="mb-0">Connecting to AI models for your response.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initializeChat();
+});
+</script>
+{% endblock %}
