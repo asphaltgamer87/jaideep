@@ -750,6 +750,70 @@ body {
     margin-right: auto;
 }
 
+/* About Section */
+.about-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, #0f1419 0%, #1a1f29 100%);
+}
+
+.developer-card {
+    background: rgba(55, 65, 81, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    margin-top: 2rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.developer-card:hover {
+    border-color: #00d4ff;
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+    transform: translateY(-5px);
+}
+
+.developer-avatar {
+    font-size: 5rem;
+    color: #00d4ff;
+    margin-bottom: 1.5rem;
+}
+
+.developer-name {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.developer-description {
+    font-size: 1.125rem;
+    color: #9ca3af;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #00d4ff, #0099cc);
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.contact-link:hover {
+    background: linear-gradient(135deg, #00a8cc, #007399);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+    color: white;
+}
+
 /* Animations */
 @keyframes fadeInUp {
     from {
