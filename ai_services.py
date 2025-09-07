@@ -2,35 +2,48 @@ import os
 import requests
 import json
 import logging
-from openai import OpenAI
 
-# Initialize OpenAI client
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "your-openai-api-key")
-openai_client = OpenAI(api_key=OPENAI_API_KEY)
-
-# Other API keys
-DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "your-deepseek-api-key")
+# API keys
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "your-openrouter-api-key")
+DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "your-deepseek-api-key")
 
 class AIService:
     """Base class for AI services"""
     
     @staticmethod
     def get_chatgpt_response(message):
-        """Get response from ChatGPT"""
+        """Get response from ChatGPT via OpenRouter"""
         try:
-            # the newest OpenAI model is "gpt-5" which was released August 7, 2025.
-            # do not change this unless explicitly requested by the user
-            response = openai_client.chat.completions.create(
-                model="gpt-5",
-                messages=[
+            headers = {
+                "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+                "Content-Type": "application/json",
+                "HTTP-Referer": "http://localhost:5000",
+                "X-Title": "Multi-AI Assistant"
+            }
+            
+            data = {
+                "model": "openai/gpt-4o",  # Using GPT-4o via OpenRouter
+                "messages": [
                     {"role": "system", "content": "You are a helpful AI assistant. Provide clear, concise, and helpful responses."},
                     {"role": "user", "content": message}
                 ],
-                max_tokens=1000,
-                temperature=0.7
+                "max_tokens": 1000,
+                "temperature": 0.7
+            }
+            
+            response = requests.post(
+                "https://openrouter.ai/api/v1/chat/completions",
+                headers=headers,
+                json=data,
+                timeout=30
             )
-            return response.choices[0].message.content
+            
+            if response.status_code == 200:
+                result = response.json()
+                return result["choices"][0]["message"]["content"]
+            else:
+                return f"Sorry, ChatGPT API returned an error: {response.status_code}"
+                
         except Exception as e:
             logging.error(f"ChatGPT API error: {e}")
             return f"Sorry, there was an error processing your request with ChatGPT: {str(e)}"
