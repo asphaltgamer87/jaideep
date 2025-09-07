@@ -905,3 +905,345 @@ body {
     border-color: #ffc107;
     color: #fff3cd;
 }
+
+/* AI Selection Page Styles */
+.ai-selection-container {
+    min-height: calc(100vh - 76px);
+    padding: 2rem 0;
+    background: linear-gradient(135deg, #0f1419 0%, #1a1f29 100%);
+}
+
+.selection-header {
+    margin-bottom: 3rem;
+}
+
+.selection-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.selection-subtitle {
+    font-size: 1.25rem;
+    color: #9ca3af;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.ai-option-card {
+    display: block;
+    text-decoration: none;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.ai-card-inner {
+    background: rgba(55, 65, 81, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.chatgpt-card .ai-card-inner {
+    border-color: rgba(220, 53, 69, 0.3);
+}
+
+.chatgpt-card:hover .ai-card-inner {
+    border-color: #dc3545;
+    box-shadow: 0 10px 30px rgba(220, 53, 69, 0.3);
+    background: rgba(220, 53, 69, 0.1);
+}
+
+.openrouter-card .ai-card-inner {
+    border-color: rgba(13, 110, 253, 0.3);
+}
+
+.openrouter-card:hover .ai-card-inner {
+    border-color: #0d6efd;
+    box-shadow: 0 10px 30px rgba(13, 110, 253, 0.3);
+    background: rgba(13, 110, 253, 0.1);
+}
+
+.ai-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.chatgpt-card .ai-icon {
+    color: #dc3545;
+}
+
+.openrouter-card .ai-icon {
+    color: #0d6efd;
+}
+
+.ai-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.ai-description {
+    color: #9ca3af;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    text-align: center;
+    flex: 1;
+}
+
+.ai-features {
+    margin-bottom: 2rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: #e1e5e9;
+    font-size: 0.9rem;
+}
+
+.feature-item i {
+    color: #00d4ff;
+    font-size: 0.8rem;
+}
+
+.ai-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, #374151, #4b5563);
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.chatgpt-card:hover .ai-button {
+    background: linear-gradient(135deg, #dc3545, #b02a37);
+}
+
+.openrouter-card:hover .ai-button {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+}
+
+.usage-info-card {
+    background: rgba(55, 65, 81, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.usage-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.usage-text {
+    color: #e1e5e9;
+    margin-bottom: 0;
+}
+
+/* ChatGPT Theme */
+.chatgpt-theme {
+    background: linear-gradient(135deg, #1a0000 0%, #330000 50%, #1a0000 100%);
+}
+
+.chatgpt-theme .chat-header {
+    background: rgba(20, 0, 0, 0.9);
+    border-bottom: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.chatgpt-theme .chat-input {
+    background: rgba(20, 0, 0, 0.9);
+    border-top: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.chatgpt-theme .back-btn {
+    color: #dc3545;
+    transition: all 0.3s ease;
+}
+
+.chatgpt-theme .back-btn:hover {
+    color: #ffffff;
+    background: rgba(220, 53, 69, 0.2);
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+
+.chatgpt-theme .chat-title h4 {
+    color: #ffffff;
+}
+
+.chatgpt-theme .chat-title i {
+    color: #dc3545;
+}
+
+.chatgpt-theme .message-content {
+    background: rgba(55, 65, 81, 0.8);
+    border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+.chatgpt-theme .user-message .message-content {
+    background: linear-gradient(135deg, #dc3545, #b02a37);
+    border: none;
+}
+
+.chatgpt-theme .ai-message .message-content {
+    background: rgba(40, 0, 0, 0.8);
+    border-color: rgba(220, 53, 69, 0.3);
+}
+
+.chatgpt-theme .form-control {
+    background: rgba(40, 0, 0, 0.8);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.chatgpt-theme .form-control:focus {
+    background: rgba(40, 0, 0, 0.9);
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.chatgpt-theme .btn-danger {
+    background: linear-gradient(135deg, #dc3545, #b02a37);
+    border: none;
+}
+
+.chatgpt-theme .btn-danger:hover {
+    background: linear-gradient(135deg, #b02a37, #962025);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.chatgpt-theme .empty-icon {
+    color: rgba(220, 53, 69, 0.5);
+}
+
+.chatgpt-theme .badge.bg-danger {
+    background: linear-gradient(135deg, #dc3545, #b02a37) !important;
+}
+
+/* OpenRouter Theme */
+.openrouter-theme {
+    background: linear-gradient(135deg, #000a1a 0%, #001a33 50%, #000a1a 100%);
+}
+
+.openrouter-theme .chat-header {
+    background: rgba(0, 10, 26, 0.9);
+    border-bottom: 1px solid rgba(13, 110, 253, 0.3);
+}
+
+.openrouter-theme .chat-input {
+    background: rgba(0, 10, 26, 0.9);
+    border-top: 1px solid rgba(13, 110, 253, 0.3);
+}
+
+.openrouter-theme .back-btn {
+    color: #0d6efd;
+    transition: all 0.3s ease;
+}
+
+.openrouter-theme .back-btn:hover {
+    color: #ffffff;
+    background: rgba(13, 110, 253, 0.2);
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+
+.openrouter-theme .chat-title h4 {
+    color: #ffffff;
+}
+
+.openrouter-theme .chat-title i {
+    color: #0d6efd;
+}
+
+.openrouter-theme .message-content {
+    background: rgba(55, 65, 81, 0.8);
+    border: 1px solid rgba(13, 110, 253, 0.2);
+}
+
+.openrouter-theme .user-message .message-content {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    border: none;
+}
+
+.openrouter-theme .ai-message .message-content {
+    background: rgba(0, 20, 40, 0.8);
+    border-color: rgba(13, 110, 253, 0.3);
+}
+
+.openrouter-theme .form-control {
+    background: rgba(0, 20, 40, 0.8);
+    border: 1px solid rgba(13, 110, 253, 0.3);
+}
+
+.openrouter-theme .form-control:focus {
+    background: rgba(0, 20, 40, 0.9);
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.openrouter-theme .btn-primary {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    border: none;
+}
+
+.openrouter-theme .btn-primary:hover {
+    background: linear-gradient(135deg, #0b5ed7, #0a58ca);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+}
+
+.openrouter-theme .empty-icon {
+    color: rgba(13, 110, 253, 0.5);
+}
+
+.openrouter-theme .badge.bg-info {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7) !important;
+}
+
+/* Responsive Design for AI Selection */
+@media (max-width: 768px) {
+    .selection-title {
+        font-size: 2rem;
+    }
+    
+    .ai-option-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .ai-card-inner {
+        padding: 2rem;
+    }
+    
+    .usage-info-card {
+        margin-top: 2rem;
+        padding: 1.5rem;
+    }
+    
+    .usage-info-card .row {
+        align-items: center !important;
+    }
+    
+    .usage-info-card .col-md-4 {
+        text-align: center !important;
+        margin-top: 1rem;
+    }
+}
