@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block title %}Multi-AI Assistant - Your Ultimate AI Companion{% endblock %}
+
+{% block content %}
+<div class="landing-container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background">
+            <div class="animated-bg"></div>
+            <div class="floating-elements">
+                <div class="floating-element" data-speed="0.5"></div>
+                <div class="floating-element" data-speed="0.8"></div>
+                <div class="floating-element" data-speed="0.3"></div>
+                <div class="floating-element" data-speed="0.6"></div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="hero-content fade-in-up">
+                        <h1 class="hero-title">
+                            <span class="gradient-text">Multi-AI Assistant</span>
+                            <br>
+                            <span class="typing-text">Your Ultimate AI Companion</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            Access ChatGPT, DeepSeek, and OpenRouter in one unified platform. 
+                            Chat, create, and innovate with the power of multiple AI engines.
+                        </p>
+                        
+                        <div class="hero-buttons">
+                            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg pulse-animation">
+                                <i class="fas fa-rocket me-2"></i>
+                                Get Started Free
+                            </a>
+                            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>
+                                Sign In
+                            </a>
+                        </div>
+                        
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number counter" data-target="3">0</div>
+                                <div class="stat-label">AI Engines</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number counter" data-target="5">0</div>
+                                <div class="stat-label">Free Daily Requests</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">∞</div>
+                                <div class="stat-label">Premium Access</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title fade-in-up">
+                        <span class="gradient-text">Powerful AI Features</span>
+                    </h2>
+                    <p class="section-subtitle fade-in-up">Experience the future of AI interaction</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card hover-lift">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="feature-title">ChatGPT Integration</h3>
+                        <p class="feature-description">
+                            Access the power of GPT-4o for intelligent conversations, coding assistance, and problem-solving.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card hover-lift">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="feature-title">Creative AI</h3>
+                        <p class="feature-description">
+                            Generate creative content and detailed visual descriptions with DeepSeek's advanced models.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-card hover-lift">
+                        <div class="feature-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <h3 class="feature-title">OpenRouter Access</h3>
+                        <p class="feature-description">
+                            Connect to multiple AI models through OpenRouter for diverse AI capabilities and responses.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title fade-in-up">
+                        <span class="gradient-text">Simple Pricing</span>
+                    </h2>
+                    <p class="section-subtitle fade-in-up">Start free, upgrade when you need more</p>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Free</h3>
+                            <div class="pricing-price">
+                                <span class="currency">₹</span>
+                                <span class="amount">0</span>
+                                <span class="period">/forever</span>
+                            </div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 5 AI requests per day</li>
+                            <li><i class="fas fa-check"></i> Access to all AI engines</li>
+                            <li><i class="fas fa-check"></i> Chat history</li>
+                            <li><i class="fas fa-check"></i> Secure authentication</li>
+                        </ul>
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-primary w-100">
+                            Get Started Free
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-5">
+                    <div class="pricing-card featured">
+                        <div class="popular-badge">Popular</div>
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Premium</h3>
+                            <div class="pricing-price">
+                                <span class="currency">₹</span>
+                                <span class="amount">10</span>
+                                <span class="period">/month</span>
+                            </div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Unlimited AI requests</li>
+                            <li><i class="fas fa-check"></i> Priority response times</li>
+                            <li><i class="fas fa-check"></i> Advanced AI models</li>
+                            <li><i class="fas fa-check"></i> Premium support</li>
+                        </ul>
+                        <a href="{{ url_for('register') }}" class="btn btn-primary w-100">
+                            Upgrade to Premium
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="cta-content fade-in-up">
+                        <h2 class="cta-title">Ready to Experience the Future?</h2>
+                        <p class="cta-subtitle">
+                            Join thousands of users who are already leveraging the power of multiple AI engines in one platform.
+                        </p>
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg pulse-animation">
+                            <i class="fas fa-rocket me-2"></i>
+                            Start Your AI Journey
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Landing page animations and interactions
+document.addEventListener('DOMContentLoaded', function() {
+    initLandingAnimations();
+});
+</script>
+{% endblock %}
