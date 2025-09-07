@@ -7,10 +7,10 @@ import random
 
 @app.route('/')
 def index():
-    """Main route - redirect to chat if logged in, otherwise to login"""
+    """Main route - show landing page if not logged in, otherwise redirect to chat"""
     if 'user_id' in session:
         return redirect(url_for('chat'))
-    return redirect(url_for('login'))
+    return render_template('landing.html')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -251,10 +251,10 @@ def get_usage_info():
 @app.errorhandler(404)
 def not_found(error):
     """Handle 404 errors"""
-    return render_template('404.html'), 404
+    return f'<h1>404 - Page Not Found</h1><p>The page you are looking for does not exist.</p><a href="{url_for("index")}">Go Home</a>', 404
 
 @app.errorhandler(500)
 def internal_error(error):
     """Handle 500 errors"""
     db.session.rollback()
-    return render_template('500.html'), 500
+    return f'<h1>500 - Internal Server Error</h1><p>Something went wrong on our end.</p><a href="{url_for("index")}">Go Home</a>', 500
