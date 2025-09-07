@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Chat - Multi-AI Assistant{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <!-- Chat Header -->
+    <div class="chat-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="chat-title">
+                <h4 class="mb-0">
+                    <i class="fas fa-comments me-2"></i>
+                    AI Chat Assistant
+                </h4>
+            </div>
+            <div class="usage-info">
+                {% if not user.is_premium %}
+                    <span class="badge bg-info" id="usage-counter">
+                        <i class="fas fa-bolt me-1"></i>
+                        <span id="remaining-count">{{ remaining_requests }}</span> free requests left today
+                    </span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">
+                        <i class="fas fa-crown me-1"></i>
+                        Premium - Unlimited
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="chat-messages" id="chat-messages">
+        {% if chat_history %}
+            {% for msg in chat_history %}
+                <div class="message-group">
+                    <!-- User Message -->
+                    <div class="message user-message">
+                        <div class="message-content">
+                            <div class="message-header">
+                                <i class="fas fa-user"></i>
+                                <span class="message-sender">You</span>
+                                <span class="message-time">{{ msg.timestamp.strftime('%H:%M') }}</span>
+                            </div>
+                            <div class="message-text">{{ msg.message }}</div>
+                        </div>
+                    </div>
+
+                    <!-- AI Response -->
+                    <div class="message ai-message">
+                        <div class="message-content">
+                            <div class="message-header">
+                                <i class="fas fa-robot"></i>
+                                <span class="message-sender">{{ msg.ai_engine.title() }}</span>
+                                <span class="message-time">{{ msg.timestamp.strftime('%H:%M') }}</span>
+                            </div>
+                            <div class="message-text">{{ msg.response }}</div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-chat">
+                <i class="fas fa-robot empty-icon"></i>
+                <h5>Start a conversation</h5>
+                <p>Choose an AI engine and send your first message!</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chat-input">
+        <form id="chat-form" class="d-flex flex-column">
+            <!-- AI Engine Selection -->
+            <div class="ai-engine-selection mb-3">
+                <div class="btn-group w-100" role="group">
+                    <input type="radio" class="btn-check" name="ai_engine" id="chatgpt" value="chatgpt" checked>
+                    <label class="btn btn-outline-primary" for="chatgpt">
+                        <i class="fas fa-brain me-1"></i>
+                        ChatGPT
+                        <small class="d-block">Chat & Coding</small>
+                    </label>
+
+                    <input type="radio" class="btn-check" name="ai_engine" id="deepseek" value="deepseek">
+                    <label class="btn btn-outline-success" for="deepseek">
+                        <i class="fas fa-image me-1"></i>
+                        DeepSeek
+                        <small class="d-block">Image & Video</small>
+                    </label>
+
+                    <input type="radio" class="btn-check" name="ai_engine" id="openrouter" value="openrouter">
+                    <label class="btn btn-outline-info" for="openrouter">
+                        <i class="fas fa-route me-1"></i>
+                        OpenRouter
+                        <small class="d-block">General AI</small>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="input-group">
+                <textarea 
+                    class="form-control" 
+                    id="message-input" 
+                    placeholder="Type your message here..." 
+                    rows="2"
+                    required></textarea>
+                <button type="submit" class="btn btn-primary" id="send-button">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </form>
+
+        <!-- Upgrade Notice for Free Users -->
+        {% if not user.is_premium and remaining_requests <= 1 %}
+            <div class="upgrade-notice mt-3">
+                <div class="alert alert-warning d-flex justify-content-between align-items-center">
+                    <span>
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Running low on free requests! 
+                    </span>
+                    <button class="btn btn-warning btn-sm" id="upgrade-btn">
+                        <i class="fas fa-crown me-1"></i>
+                        Upgrade to Premium ₹10
+                    </button>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>Processing your request...</h5>
+                <p class="mb-0">AI is thinking, please wait.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Chat functionality will be handled in app.js
+document.addEventListener('DOMContentLoaded', function() {
+    initializeChat();
+});
+</script>
+{% endblock %}
